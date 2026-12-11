@@ -1,0 +1,2 @@
+cc   -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Werror \
+	-pthread tests/sbpipe_test.c tests/stress.c  -o tests/sbpipe_test

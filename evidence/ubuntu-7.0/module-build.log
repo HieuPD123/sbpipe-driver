@@ -1,0 +1,24 @@
+make -C "/lib/modules/7.0.0-44-generic/build" M="/home/tester/project" CC="x86_64-linux-gnu-gcc" W=1 modules
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-44-generic'
+make[2]: Entering directory '/home/tester/project'
+  CC [M]  sbpipe.o
+  MODPOST Module.symvers
+  CC [M]  sbpipe.mod.o
+  CC [M]  .module-common.o
+  LD [M]  sbpipe.ko
+  BTF [M] sbpipe.ko
+Skipping BTF generation for sbpipe.ko due to unavailability of vmlinux
+make[2]: Leaving directory '/home/tester/project'
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-44-generic'
+make -C "/lib/modules/7.0.0-44-generic/build" M="/home/tester/project/tests/fault" CC="x86_64-linux-gnu-gcc" W=1 modules
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-44-generic'
+make[2]: Entering directory '/home/tester/project/tests/fault'
+  CC [M]  sbpipe_fault.o
+  MODPOST Module.symvers
+  CC [M]  sbpipe_fault.mod.o
+  CC [M]  .module-common.o
+  LD [M]  sbpipe_fault.ko
+  BTF [M] sbpipe_fault.ko
+Skipping BTF generation for sbpipe_fault.ko due to unavailability of vmlinux
+make[2]: Leaving directory '/home/tester/project/tests/fault'
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-44-generic'

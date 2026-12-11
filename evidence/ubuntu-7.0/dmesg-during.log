@@ -1,0 +1,10 @@
+[  396.804705] sbpipe-suite-1796978343-3305 BEGIN
+[  470.893358] sbpipe: loading out-of-tree module taints kernel.
+[  470.893594] sbpipe: module verification failed: signature and/or required key missing - tainting kernel
+[  471.014297] sbpipe: registered major=239 capacity=4096
+[  471.141360] sbpipe: unregistered
+[  471.212024] sbpipe: registered major=239 capacity=256
+[  473.357380] sbpipe: unregistered
+[  473.423352] sbpipe: registered major=239 capacity=256
+[  534.431206] sbpipe: unregistered
+[  534.495137] sbpipe-suite-1796978343-3305 FINISH

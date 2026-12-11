@@ -1,0 +1,12 @@
+/.sbpipe-vm/
+/results/
+/tests/sbpipe_test
+*.ko
+*.o
+*.mod
+*.mod.c
+*.cmd
+Module.symvers
+modules.order
+.tmp_versions/
+__pycache__/

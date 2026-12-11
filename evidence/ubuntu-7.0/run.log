@@ -1,0 +1,109 @@
+Linux sbpipe-ubuntu 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026 x86_64 GNU/Linux
+4
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+RUN BUILD
+make -C "/lib/modules/7.0.0-44-generic/build" M="/home/tester/project" clean
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-44-generic'
+make[2]: Entering directory '/home/tester/project'
+  CLEAN   Module.symvers
+make[2]: Leaving directory '/home/tester/project'
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-44-generic'
+make -C "/lib/modules/7.0.0-44-generic/build" M="/home/tester/project/tests/fault" clean
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-44-generic'
+make[2]: Entering directory '/home/tester/project/tests/fault'
+  CLEAN   Module.symvers
+make[2]: Leaving directory '/home/tester/project/tests/fault'
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-44-generic'
+rm -f tests/sbpipe_test
+cc   -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Werror \
+	-pthread tests/sbpipe_test.c tests/stress.c  -o tests/sbpipe_test
+make -C "/lib/modules/7.0.0-44-generic/build" M="/home/tester/project" CC="x86_64-linux-gnu-gcc" W=1 modules
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-44-generic'
+make[2]: Entering directory '/home/tester/project'
+  CC [M]  sbpipe.o
+  MODPOST Module.symvers
+  CC [M]  sbpipe.mod.o
+  CC [M]  .module-common.o
+  LD [M]  sbpipe.ko
+  BTF [M] sbpipe.ko
+Skipping BTF generation for sbpipe.ko due to unavailability of vmlinux
+make[2]: Leaving directory '/home/tester/project'
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-44-generic'
+make -C "/lib/modules/7.0.0-44-generic/build" M="/home/tester/project/tests/fault" CC="x86_64-linux-gnu-gcc" W=1 modules
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-44-generic'
+make[2]: Entering directory '/home/tester/project/tests/fault'
+  CC [M]  sbpipe_fault.o
+  MODPOST Module.symvers
+  CC [M]  sbpipe_fault.mod.o
+  CC [M]  .module-common.o
+  LD [M]  sbpipe_fault.ko
+  BTF [M] sbpipe_fault.ko
+Skipping BTF generation for sbpipe_fault.ko due to unavailability of vmlinux
+make[2]: Leaving directory '/home/tester/project/tests/fault'
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-44-generic'
+OK BUILD
+RUN B00
+insmod: ERROR: could not insert module ./sbpipe.ko: Invalid parameters
+OK B00
+RUN N01
+B04_FAIL: writer blocked until the reader received SIGUSR1
+OK N01
+RUN B01
+PASS B01
+OK B01
+RUN B02
+PASS B02
+OK B02
+RUN B03
+PASS B03
+OK B03
+RUN B04
+PASS B04
+OK B04
+RUN B05
+PASS B05
+OK B05
+RUN B06
+PASS B06
+OK B06
+RUN B07
+PASS B07
+OK B07
+RUN B08
+PASS B08
+OK B08
+RUN B09
+PASS B09
+OK B09
+RUN B11
+PASS B11
+OK B11
+RUN S01
+reader 0: 671645 records
+reader 1: 626753 records
+reader 2: 651889 records
+reader 3: 664686 records
+writer 0: 624682 records verified
+writer 1: 684006 records verified
+writer 2: 657928 records verified
+writer 3: 648357 records verified
+4 writers / 4 readers, 60.007 s, 2614973 records, 167358272 bytes exactly once
+PASS S01
+OK S01
+RUN B10
+rmmod: ERROR: Module sbpipe is in use
+OK B10
+OK K01: kernel log is clean
+Evidence: /home/tester/project/results/accepted

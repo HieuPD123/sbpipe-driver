@@ -1,0 +1,13 @@
+make -C "/lib/modules/7.0.0-44-generic/build" M="/home/tester/project" clean
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-44-generic'
+make[2]: Entering directory '/home/tester/project'
+  CLEAN   Module.symvers
+make[2]: Leaving directory '/home/tester/project'
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-44-generic'
+make -C "/lib/modules/7.0.0-44-generic/build" M="/home/tester/project/tests/fault" clean
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-44-generic'
+make[2]: Entering directory '/home/tester/project/tests/fault'
+  CLEAN   Module.symvers
+make[2]: Leaving directory '/home/tester/project/tests/fault'
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-44-generic'
+rm -f tests/sbpipe_test
