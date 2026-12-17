@@ -55,7 +55,7 @@ Script build lại toàn bộ và nạp/gỡ module. Đảm bảo đã gỡ các
 
 Thư mục kết quả chứa `results.tsv`, log build, log ca đối chứng, `run.log`, log kernel suốt ca chạy trong `dmesg-during.log` và bản chụp `dmesg.log` nguyên vẹn ở cuối. Xem [mô tả từng ca và ma trận yêu cầu](tests/CASES.md). Tài liệu build tham khảo [Linux Kbuild 7.0](https://docs.kernel.org/7.0/kbuild/modules.html).
 
-Bạn có thể chạy lại một ca C riêng sau khi nạp driver với `capacity=256`: `make test-bin && sudo ./tests/sbpipe_test B05`. Mỗi ca C giả định thiết bị bắt đầu với FIFO rỗng.
+Bạn có thể chạy riêng một ca kiểm thử viết bằng C sau khi nạp driver với `capacity=256`: `make test-bin && sudo ./tests/sbpipe_test B05`. Mỗi ca bắt đầu với FIFO rỗng. Xem điều kiện và các bước của từng ca trong [tests/CASES.md](tests/CASES.md).
 
 ## Báo cáo và bằng chứng
 
