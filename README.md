@@ -55,10 +55,8 @@ Script build lại toàn bộ và nạp/gỡ module. Đảm bảo đã gỡ các
 
 Thư mục kết quả chứa `results.tsv`, log build, log ca đối chứng, `run.log`, log kernel suốt ca chạy trong `dmesg-during.log` và bản chụp `dmesg.log` nguyên vẹn ở cuối. Xem [mô tả từng ca và ma trận yêu cầu](tests/CASES.md). Tài liệu build tham khảo [Linux Kbuild 7.0](https://docs.kernel.org/7.0/kbuild/modules.html).
 
-Bạn có thể chạy riêng một ca kiểm thử viết bằng C sau khi nạp driver với `capacity=256`: `make test-bin && sudo ./tests/sbpipe_test B05`. Mỗi ca bắt đầu với FIFO rỗng. Xem điều kiện và các bước của từng ca trong [tests/CASES.md](tests/CASES.md).
+Bạn có thể chạy lại một ca trong [CASES.md](tests/CASES.md) riêng sau khi nạp driver với `capacity=256`: `make test-bin && sudo ./tests/sbpipe_test B05`. Mỗi ca bắt đầu với FIFO rỗng.
 
 ## Báo cáo và bằng chứng
 
 [Báo cáo PDF](report/sbpipe.pdf) có sơ đồ FIFO, bảng khóa, thiết kế test và log gốc đính kèm. [Kết quả nghiệm thu](evidence/ubuntu-7.0/results.tsv), [log bộ test](evidence/ubuntu-7.0/run.log) và [dmesg đầy đủ](evidence/ubuntu-7.0/dmesg.log) cũng có trong repository.
-
-Để dựng lại PDF, dùng `python report/build_report.py evidence/ubuntu-7.0 report/sbpipe.pdf --repo-url https://github.com/HieuPD123/sbpipe-driver` với `reportlab`, `pypdf` và thư mục font có Arial, Times New Roman, Consolas. Có thể chỉ đường dẫn khác bằng `--fonts`.
